@@ -1,5 +1,7 @@
 # Smart DuVet
 
+![The Smart DuVet bed device on the eisy](smart-duvet.png)
+
 Run your Smart DuVet from your eisy: heating and cooling with dual side control, make the bed, and work the light. Requires Smart DuVet V2 or V3 on your Wi-Fi; the original Smart DuVet is Bluetooth only and will not work.
 
 - Make Bed Now, with Idle, Making Bed and Cooling Down shown for your programs
