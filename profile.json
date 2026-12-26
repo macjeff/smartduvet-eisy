@@ -1,0 +1,517 @@
+{
+  "editors": [
+    {
+      "id": "sd_bool",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "False",
+            "1": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_resp",
+      "ranges": [
+        {
+          "uom": "2",
+          "subset": "0,1",
+          "names": {
+            "0": "Not Responding",
+            "1": "Responding"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_safe",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "No (talking to the duvet)",
+            "1": "YES (nothing is sent)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_light",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Off",
+            "1": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_byte",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 255,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "sd_pct",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "sd_minutes",
+      "ranges": [
+        {
+          "uom": "45",
+          "min": 1,
+          "max": 15,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "sd_tmode",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2",
+          "names": {
+            "0": "Off",
+            "1": "Cooling",
+            "2": "Heating"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_lvl",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3,4,5",
+          "names": {
+            "0": "Off",
+            "1": "Level 1",
+            "2": "Level 2",
+            "3": "Level 3",
+            "4": "Level 4",
+            "5": "Level 5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_color",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "1,2,3,4,5,6,7,8,9",
+          "names": {
+            "1": "Red",
+            "2": "Orange",
+            "3": "Yellow",
+            "4": "Green",
+            "5": "Cyan",
+            "6": "Blue",
+            "7": "Purple",
+            "8": "Pink",
+            "9": "White"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_cname",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3,4,5,6,7,8,9",
+          "names": {
+            "0": "Custom",
+            "1": "Red",
+            "2": "Orange",
+            "3": "Yellow",
+            "4": "Green",
+            "5": "Cyan",
+            "6": "Blue",
+            "7": "Purple",
+            "8": "Pink",
+            "9": "White"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_mb",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2",
+          "names": {
+            "0": "Idle",
+            "1": "Making Bed",
+            "2": "Cooling Down"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_event",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3,4,5,6,7,8,9,10,11,12",
+          "names": {
+            "0": "None",
+            "1": "Light On Sent",
+            "2": "Light Off Sent",
+            "3": "Light Color Changed",
+            "4": "Make Bed Sent",
+            "5": "Breathe Sent",
+            "6": "Heat Sent",
+            "7": "Cool Sent",
+            "8": "Side Off Sent",
+            "9": "Command Queued",
+            "10": "Command Ignored",
+            "11": "Failed Off Network",
+            "12": "Failed Error"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "Smart DuVet",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "DISCOVER",
+            "name": "Discover",
+            "native": "false"
+          },
+          {
+            "id": "RESTART",
+            "name": "Restart Plugin",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "duvet",
+      "name": "Smart DuVet Bed",
+      "icon": "LampAndSwitch",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Responding",
+          "editor": "sd_resp"
+        },
+        {
+          "id": "GV1",
+          "name": "Safe Mode",
+          "editor": "sd_safe"
+        },
+        {
+          "id": "GV2",
+          "name": "Last Event",
+          "editor": "sd_event"
+        },
+        {
+          "id": "LIGHT",
+          "name": "Light",
+          "editor": "sd_light"
+        },
+        {
+          "id": "LCOL",
+          "name": "Light Color",
+          "editor": "sd_cname"
+        },
+        {
+          "id": "LRED",
+          "name": "Light Red",
+          "editor": "sd_byte"
+        },
+        {
+          "id": "LGRN",
+          "name": "Light Green",
+          "editor": "sd_byte"
+        },
+        {
+          "id": "LBLU",
+          "name": "Light Blue",
+          "editor": "sd_byte"
+        },
+        {
+          "id": "LBRI",
+          "name": "Light Brightness",
+          "editor": "sd_pct"
+        },
+        {
+          "id": "MBED",
+          "name": "Make Bed",
+          "editor": "sd_mb"
+        }
+      ],
+      "cmds": {
+        "sends": [
+          {
+            "id": "LIGHTON",
+            "name": "Light On Sent"
+          },
+          {
+            "id": "LIGHTOFF",
+            "name": "Light Off Sent"
+          },
+          {
+            "id": "COLCHG",
+            "name": "Light Color Changed"
+          },
+          {
+            "id": "MBSENT",
+            "name": "Make Bed Sent"
+          },
+          {
+            "id": "BRSENT",
+            "name": "Breathe Sent"
+          },
+          {
+            "id": "CMDQ",
+            "name": "Command Received But Queued"
+          },
+          {
+            "id": "CMDIGN",
+            "name": "Command Ignored"
+          },
+          {
+            "id": "CMDNONET",
+            "name": "Command Failed - Off Network"
+          },
+          {
+            "id": "CMDERR",
+            "name": "Command Failed - Error"
+          }
+        ],
+        "accepts": [
+          {
+            "id": "DON",
+            "name": "Light On",
+            "native": "true"
+          },
+          {
+            "id": "DOF",
+            "name": "Light Off",
+            "native": "true"
+          },
+          {
+            "id": "SETBRI",
+            "name": "Set Light Brightness",
+            "native": "false",
+            "format": "/bri/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Brightness",
+                "editor": "sd_pct",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "SETCOLOR",
+            "name": "Set Light Color",
+            "native": "false",
+            "format": "/color/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Color",
+                "editor": "sd_color",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "MAKEBED",
+            "name": "Make Bed Now",
+            "native": "false"
+          },
+          {
+            "id": "BREATHE",
+            "name": "Breathe (experimental)",
+            "native": "false",
+            "format": "/min/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Minutes (empty = setting)",
+                "editor": "sd_minutes",
+                "optional": true
+              }
+            ]
+          },
+          {
+            "id": "REFRESH",
+            "name": "Refresh Now",
+            "native": "false"
+          },
+          {
+            "id": "SAFEON",
+            "name": "Safe Mode ON (stop all contact with the duvet)",
+            "native": "false"
+          },
+          {
+            "id": "SAFEOFF",
+            "name": "Safe Mode OFF (allow commands and status checks)",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "dvside",
+      "name": "Smart DuVet Side",
+      "icon": "Thermostat",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Setting",
+          "editor": "sd_tmode"
+        },
+        {
+          "id": "LVL",
+          "name": "Level",
+          "editor": "sd_lvl"
+        },
+        {
+          "id": "GV2",
+          "name": "Last Event",
+          "editor": "sd_event"
+        }
+      ],
+      "cmds": {
+        "sends": [
+          {
+            "id": "HEATSENT",
+            "name": "Heat Sent"
+          },
+          {
+            "id": "COOLSENT",
+            "name": "Cool Sent"
+          },
+          {
+            "id": "OFFSENT",
+            "name": "Side Off Sent"
+          },
+          {
+            "id": "CMDQ",
+            "name": "Command Received But Queued"
+          },
+          {
+            "id": "CMDIGN",
+            "name": "Command Ignored"
+          },
+          {
+            "id": "CMDNONET",
+            "name": "Command Failed - Off Network"
+          },
+          {
+            "id": "CMDERR",
+            "name": "Command Failed - Error"
+          }
+        ],
+        "accepts": [
+          {
+            "id": "COOL",
+            "name": "Cooling Level",
+            "native": "false",
+            "format": "/level/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Level (0 = off)",
+                "editor": "sd_lvl",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "HEAT",
+            "name": "Heating Level",
+            "native": "false",
+            "format": "/level/${c}/${v}/",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Level (0 = off)",
+                "editor": "sd_lvl",
+                "optional": false
+              }
+            ]
+          },
+          {
+            "id": "OFF",
+            "name": "Side Off",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}
