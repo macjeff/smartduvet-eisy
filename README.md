@@ -1,5 +1,7 @@
 # Smart DuVet
 
+NEW in 1.1: Now supports UD Mobile and Alexa direct alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy)).
+
 ![The Smart DuVet bed device on the eisy](smart-duvet.png)
 
 Run your Smart DuVet from your eisy: heating and cooling with dual side control, make the bed, and work the light. Requires Smart DuVet V2 or V3 on your Wi-Fi; the original Smart DuVet is Bluetooth only and will not work.
@@ -77,6 +79,32 @@ It takes effect within a minute, without a restart. The plugin then acts like a 
 **Breathe (experimental).** The Breathe command sends the values the SmartDuvet app sent on one press, with only the number of minutes changed. How long it runs comes from the Minutes box on the command, or from the breathe_minutes setting when the box is left empty (default 2, never more than 15). The meaning of the other values is not known, and the duvet's status does not show Breathe at all. It is OFF unless you set enable_breathe to yes. When enabled it works only while Make Bed is Idle, allows one press per 30 minutes, does not read the status afterwards, and leaves the duvet alone until the run is over. There is no Stop command, because none was captured; a Breathe run ends by itself after its minutes. Use it only if you accept that the duvet may need to be restarted.
 
 **Gentle on purpose:** at least command_gap_seconds pass between any two commands (default 30, never less than 10). A command that arrives sooner, or while another is waiting, is ignored, written to the log and reported as Command Ignored, with one exception: turning a side's heating or cooling off is never lost to the gap, it waits for the gap and is then sent. So a program that sends two commands in a row should wait for the gap between them. Each command opens its own connection and closes it when done, so nothing is left open to go stale. After each command (except Breathe, and except when the duvet says it is busy) the plugin reads the status once. Otherwise it checks the status every poll_minutes (default 10, never less than 5), starting 5 minutes after the plugin starts, and pauses for 10 minutes after three failures in a row. Commands are never retried. If a light command fails, the plugin puts back the color and brightness it remembered before the command. The plugin never reads or stores the duvet's Wi-Fi, serial or network fields.
+
+## Phone alerts (UD Mobile)
+
+Supports direct UD Mobile alerts, with no program to write: the duvet not responding and the connection being lost. Off until you turn them on.
+
+1. On your phone, install the UD Mobile app, sign in to this eisy and allow notifications.
+2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.
+3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.
+4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: duvet, connection.
+5. Reload the eisy page, open the Smart DuVet Controller node and press **Send Test Alert**.
+
+## Alexa alerts
+
+Supports Alexa alerts (requires the Alexa Devices plugin): your Echo or speaker group says the same alerts. Off until you turn them on.
+
+1. Install **Alexa Devices**, version 2.1 or newer, from the eisy plugin store, and sign it in to Amazon. Page: https://github.com/macjeff/alexa-devices-eisy Forum: https://forum.universal-devices.com/topic/47873-alexa-devices-21-speaks-for-other-plugins/
+2. In this plugin's Configuration, add `alexa_alerts` with the value `yes`, and Save.
+3. Choose the Echo or speaker group: `alexa_device` is its number; leave it empty or 0 for All Devices. To find the number of another one: on the Alexa Devices Announcements node use Set Target to pick it, then open http://YOUR-EISY-ADDRESS/rest/nodes/NODE-ADDRESS in a web browser (NODE-ADDRESS is the address shown for that node in the Nodes list, such as n057_say) and sign in with your eisy login. On the line that names your Echo or group, the number after value= is what to type. Do not count places in the list, because numbers can be skipped.
+4. Optional: `alexa_message` for your own wording, with {what} where the alert goes. Start it with `[announce]` for a chime.
+5. Press **Send Test Alert**. The Echo says it within a few seconds.
+
+`alert_skip` applies to both. Alerts are checked once a minute, starting a few minutes after the plugin starts. They are extra notice only.
+
+## Plugin notices
+
+The messages this plugin shows on its own page about a problem (a failed sign-in, a lost connection and the like) can also alert you. Each is a separate setting, off until you add it: add a custom parameter named `Alert on plugin problem to UD Mobile` with the value `yes`, and/or one named `Alert on plugin problem to Alexa` with the value `yes`, then Save. Optional: `notice_group` sends the UD Mobile ones to another group than `alert_group`. Each problem is sent once, when it first appears.
 
 ## Settings (configuration page)
 
